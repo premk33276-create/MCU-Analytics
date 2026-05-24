@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Ratings Comparison</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+    background:#020617;
+    font-family:Poppins;
+    color:white;
+}
+
+.container{
+    width:95%;
+    margin:auto;
+    padding:40px 0;
+}
+
+.chart{
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:25px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:40px;
+    color:#00d4ff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📊 IMDb vs Audience vs Critics</h1>
+
+<div class="chart">
+
+<canvas id="comparisonChart"></canvas>
+
+</div>
+
+</div>
+
+<script>
+
+const labels = {{ movie.tolist() | tojson }};
+
+const imdb = {{ imdb.tolist() | tojson }};
+
+const audience = {{ audience.tolist() | tojson }};
+
+const critics = {{ critics.tolist() | tojson }};
+
+new Chart(document.getElementById('comparisonChart'),{
+
+    type:'line',
+
+    data:{
+
+        labels:labels,
+
+        datasets:[
+
+        {
+            label:'IMDb',
+            data:imdb,
+            borderWidth:3
+        },
+
+        {
+            label:'Audience',
+            data:audience,
+            borderWidth:3
+        },
+
+        {
+            label:'Critics',
+            data:critics,
+            borderWidth:3
+        }
+
+        ]
+    },
+
+    options:{
+        responsive:true
+    }
+
+});
+
+</script>
+
+</body>
+</html>

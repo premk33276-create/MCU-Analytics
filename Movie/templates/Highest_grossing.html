@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Highest Grossing MCU Movies</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    background:#030712;
+    font-family:'Poppins',sans-serif;
+    color:white;
+}
+
+.container{
+    width:92%;
+    margin:auto;
+    padding:40px 0;
+}
+
+h1{
+    text-align:center;
+    color:#22c55e;
+    font-size:3rem;
+    margin-bottom:40px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:25px;
+    backdrop-filter:blur(10px);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.title{
+    color:#00d4ff;
+    font-size:1.5rem;
+    margin-bottom:15px;
+}
+
+.info{
+    margin:10px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💰 Highest Grossing Movies</h1>
+
+<div class="cards">
+
+{% for movie in sorted.to_dict(orient='records') %}
+
+<div class="card">
+
+<div class="title">
+
+{{ movie['Film_Title'] }}
+
+</div>
+
+<div class="info">
+
+🌍 Worldwide Collection:
+${{ movie['Box_Office_WW_Million_Dollars'] }}M
+
+</div>
+
+<div class="info">
+
+💸 Budget:
+${{ movie['Budget_Million_Dollars'] }}M
+
+</div>
+
+<div class="info">
+
+⭐ IMDb:
+{{ movie['IMDb_Rating'] }}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>

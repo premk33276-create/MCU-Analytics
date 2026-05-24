@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Director Performance</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+    background:#020617;
+    color:white;
+    font-family:Poppins;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    padding:50px 0;
+}
+
+.chart{
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:25px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:40px;
+    color:#00d4ff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎬 Director Performance Analysis</h1>
+
+<div class="chart">
+
+<canvas id="directorChart"></canvas>
+
+</div>
+
+</div>
+
+<script>
+
+const labels = {{ grouped.index.tolist() | tojson }};
+
+const data = {{ grouped.values.tolist() | tojson }};
+
+new Chart(document.getElementById('directorChart'),{
+
+    type:'bar',
+
+    data:{
+
+        labels:labels,
+
+        datasets:[{
+
+            label:'Average IMDb Rating',
+
+            data:data,
+
+            borderWidth:2
+
+        }]
+    }
+});
+
+</script>
+
+</body>
+</html>

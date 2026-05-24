@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Most Profitable MCU Movies</title>
+
+<style>
+
+body{
+    background:#030712;
+    font-family:Poppins;
+    color:white;
+}
+
+.container{
+    width:92%;
+    margin:auto;
+    padding:40px 0;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:40px;
+    color:#22c55e;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:rgba(255,255,255,0.05);
+}
+
+th,td{
+    padding:18px;
+    text-align:center;
+}
+
+th{
+    background:#0f172a;
+}
+
+tr:nth-child(even){
+    background:rgba(255,255,255,0.03);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚀 Most Profitable MCU Movies</h1>
+
+<table>
+
+<tr>
+
+<th>Movie</th>
+<th>Profit</th>
+<th>Revenue</th>
+<th>Budget</th>
+
+</tr>
+
+{% for movie in sorted.to_dict(orient='records') %}
+
+<tr>
+
+<td>{{ movie['Film_Title'] }}</td>
+
+<td>${{ movie['Profit'] }}M</td>
+
+<td>${{ movie['Box_Office_WW_Million_Dollars'] }}M</td>
+
+<td>${{ movie['Budget_Million_Dollars'] }}M</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

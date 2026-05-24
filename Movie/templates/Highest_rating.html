@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Highest Rated MCU Movies</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    background:#020617;
+    font-family:'Poppins',sans-serif;
+    color:white;
+}
+
+.container{
+    width:92%;
+    margin:auto;
+    padding:40px 0;
+}
+
+h1{
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:40px;
+    color:#00d4ff;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(12px);
+}
+
+th,td{
+    padding:18px;
+    text-align:center;
+}
+
+th{
+    background:#0f172a;
+}
+
+tr:nth-child(even){
+    background:rgba(255,255,255,0.03);
+}
+
+tr:hover{
+    background:rgba(0,212,255,0.1);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⭐ Highest Rated MCU Movies</h1>
+
+<table>
+
+<tr>
+
+<th>Movie</th>
+<th>IMDb Rating</th>
+<th>Audience Score</th>
+<th>Tomatometer</th>
+
+</tr>
+
+{% for movie in sorted.to_dict(orient='records') %}
+
+<tr>
+
+<td>{{ movie['Film_Title'] }}</td>
+<td>{{ movie['IMDb_Rating'] }}</td>
+<td>{{ movie['Audience_Score'] }}</td>
+<td>{{ movie['Tomatometer_Score'] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
